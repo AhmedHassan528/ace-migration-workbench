@@ -1,0 +1,2446 @@
+CardDtlsInq - RequestValidation test requests
+==============================================
+Endpoint : POST {{baseUrl}}/CardDtlsInq   (SOAP 1.2, Content-Type: application/soap+xml; charset=utf-8)
+Replace  : {{username}} / {{password}} with your LDAP test user, {{baseUrl}} with the IR route
+Base     : header order RqUID, SCId, FuncId (XSD order); CardNum 5000000000000003 is a dummy value
+Total    : 81 scenarios - same IDs as the "CardDtlsInq Validation Test Scenarios" sheet
+
+####################################################################################################
+# TC01 - Corrected base request
+# Expected : VALID - passes validation, normal service response (no E999999)
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC02 - CardType omitted
+# Expected : VALID - passes validation, normal service response (no E999999)
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC03 - All optional header fields, correct order
+# Expected : VALID - passes validation, normal service response (no E999999)
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+        <ejad:RqMode>1</ejad:RqMode>
+        <ejad:CustLangPref>EN</ejad:CustLangPref>
+        <ejad:TerminalId>TERM01</ejad:TerminalId>
+        <ejad:BranchId>001</ejad:BranchId>
+        <ejad:UsrId>tester</ejad:UsrId>
+        <ejad:ClientDt>2026-12-07T15:30:00</ejad:ClientDt>
+        <ejad:EchoData>echo-test</ejad:EchoData>
+        <ejad:Version>1.0</ejad:Version>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC04 - CustLangPref 2 chars
+# Expected : VALID - passes validation, normal service response (no E999999)
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+        <ejad:CustLangPref>EN</ejad:CustLangPref>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC05 - RqMode zero / negative
+# Expected : VALID - passes validation, normal service response (no E999999)
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+        <ejad:RqMode>-1</ejad:RqMode>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC06 - ClientDt date only
+# Expected : VALID - passes validation, normal service response (no E999999)
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+        <ejad:ClientDt>2026-12-07</ejad:ClientDt>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC07 - ClientDt full with ms and offset
+# Expected : VALID - passes validation, normal service response (no E999999)
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+        <ejad:ClientDt>2026-12-07T15:30:00.123+02:00</ejad:ClientDt>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC08 - Special / Arabic chars in EchoData
+# Expected : VALID - passes validation, normal service response (no E999999)
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+        <ejad:EchoData>اختبار &amp; &lt;test&gt;</ejad:EchoData>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC09 - CardType outside documented LOV
+# Expected : VALID - passes validation, normal service response (no E999999)
+# Note     : Schema-valid; check the business response
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>9</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC10 - RqUID minimum length (12)
+# Expected : VALID - passes validation, normal service response (no E999999)
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>ABCDEF123456</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC11 - RqUID maximum length (36)
+# Expected : VALID - passes validation, normal service response (no E999999)
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>a1b2c3d4-e5f6-7890-abcd-ef1234567890</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC12 - SCId maximum length (4)
+# Expected : VALID - passes validation, normal service response (no E999999)
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>ABCD</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC13 - SCId 1 char
+# Expected : VALID - passes validation, normal service response (no E999999)
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>T</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC14 - FuncId 1 char
+# Expected : VALID - passes validation, normal service response (no E999999)
+# Note     : Framework may reject an unknown FuncId later (not E999999)
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>1</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC15 - CardNum maximum length (28 digits)
+# Expected : VALID - passes validation, normal service response (no E999999)
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>1234567890123456789012345678</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC16 - CardNum 1 digit
+# Expected : VALID - passes validation, normal service response (no E999999)
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC17 - CardType maximum length (6)
+# Expected : VALID - passes validation, normal service response (no E999999)
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>123456</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC18 - EchoData maximum length (1024)
+# Expected : VALID - passes validation, normal service response (no E999999)
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+        <ejad:EchoData>EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE</ejad:EchoData>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC19 - Version maximum length (10)
+# Expected : VALID - passes validation, normal service response (no E999999)
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+        <ejad:Version>1234567890</ejad:Version>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC20 - CardNum empty
+# Expected : VALID - passes validation, normal service response (no E999999)
+# Note     : Passes validation; backend should return a business error
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum/>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC21 - SCId empty
+# Expected : VALID - passes validation, normal service response (no E999999)
+# Note     : Passes validation; framework config lookup may fail
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId/>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC22 - FuncId empty
+# Expected : VALID - passes validation, normal service response (no E999999)
+# Note     : Passes validation; framework config lookup may fail
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId/>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC23 - CardType empty
+# Expected : VALID - passes validation, normal service response (no E999999)
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType/>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC24 - Different prefix, same URI (ns1)
+# Expected : VALID - passes validation, normal service response (no E999999)
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ns1:CardDtlsInqRq xmlns:ns1="http://www.ejada.com">
+      <ns1:MsgRqHdr>
+        <ns1:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ns1:RqUID>
+        <ns1:SCId>TST</ns1:SCId>
+        <ns1:FuncId>16000000</ns1:FuncId>
+      </ns1:MsgRqHdr>
+      <ns1:Body>
+        <ns1:CardId>
+          <ns1:CardNum>5000000000000003</ns1:CardNum>
+          <ns1:CardType>2</ns1:CardType>
+        </ns1:CardId>
+      </ns1:Body>
+    </ns1:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC25 - Default namespace, no prefix
+# Expected : VALID - passes validation, normal service response (no E999999)
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <CardDtlsInqRq xmlns="http://www.ejada.com">
+      <MsgRqHdr>
+        <RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</RqUID>
+        <SCId>TST</SCId>
+        <FuncId>16000000</FuncId>
+      </MsgRqHdr>
+      <Body>
+        <CardId>
+          <CardNum>5000000000000003</CardNum>
+          <CardType>2</CardType>
+        </CardId>
+      </Body>
+    </CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC26 - Namespace declared on soap:Body
+# Expected : VALID - passes validation, normal service response (no E999999)
+# Note     : Request element is still found
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body xmlns:ejad="http://www.ejada.com">
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC27 - Namespace declared on the request element
+# Expected : VALID - passes validation, normal service response (no E999999)
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq xmlns:ejad="http://www.ejada.com">
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC28 - Extra whitespace, tabs and newlines
+# Expected : VALID - passes validation, normal service response (no E999999)
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+
+	  <soap:Header>
+
+	    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+
+	      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+
+	        <wsse:Username>{{username}}</wsse:Username>
+
+	        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+
+	      </wsse:UsernameToken>
+
+	    </wsse:Security>
+
+	  </soap:Header>
+
+	  <soap:Body>
+
+	    <ejad:CardDtlsInqRq>
+
+	      <ejad:MsgRqHdr>
+
+	        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+
+	        <ejad:SCId>TST</ejad:SCId>
+
+	        <ejad:FuncId>16000000</ejad:FuncId>
+
+	      </ejad:MsgRqHdr>
+
+	      <ejad:Body>
+
+	        <ejad:CardId>
+
+	          <ejad:CardNum>5000000000000003</ejad:CardNum>
+
+	          <ejad:CardType>2</ejad:CardType>
+
+	        </ejad:CardId>
+
+	      </ejad:Body>
+
+	    </ejad:CardDtlsInqRq>
+
+	  </soap:Body>
+
+	</soap:Envelope>
+
+####################################################################################################
+# TC29 - XML declaration + UTF-8 BOM
+# Expected : VALID - passes validation, normal service response (no E999999)
+# Note     : File contains a BOM before <?xml
+####################################################################################################
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC30 - CDATA around CardNum
+# Expected : VALID - passes validation, normal service response (no E999999)
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum><![CDATA[5000000000000003]]></ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC31 - Empty request element
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+# Note     : Audit RqUID/SCId/FuncId = N/A
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC32 - Missing MsgRqHdr
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+# Note     : Audit header = N/A
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC33 - Missing Body
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+# Note     : Audit shows the real header
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC34 - Missing CardId
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+# Note     : Confirm against the CardDtlsInq XSD
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC35 - Missing CardNum
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC36 - Missing RqUID
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+# Note     : Audit RqUID = N/A
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC37 - Missing SCId
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC38 - Missing FuncId
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+# Note     : Audit FuncId = N/A
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC39 - Empty SOAP Body
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+# Note     : Verify; audit header = N/A
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC40 - Your original request: FuncId before SCId
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+# Note     : cvc-complex-type.2.4.a: Expecting SCId but saw FuncId
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:FuncId>16000000</ejad:FuncId>
+        <ejad:SCId>TST</ejad:SCId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC41 - CardType before CardNum
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardType>2</ejad:CardType>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC42 - Body before MsgRqHdr
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC43 - Optional header out of order (Version before EchoData)
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+        <ejad:Version>1.0</ejad:Version>
+        <ejad:EchoData>echo</ejad:EchoData>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC44 - RqUID too short (11)
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>ABCDEF12345</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC45 - RqUID too long (37)
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>a1b2c3d4-e5f6-7890-abcd-ef12345678901</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC46 - RqUID empty
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID/>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC47 - SCId too long (5)
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>ABCDE</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC48 - FuncId too long (9)
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>160000001</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC49 - CardNum too long (29 digits)
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>12345678901234567890123456789</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC50 - CardNum with letters
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000ABC000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC51 - CardNum with spaces
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000 0000 0000 0003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC52 - CardNum with dashes
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000-0000-0000-0003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC53 - CardNum with sign
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>-5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC54 - CardNum leading / trailing spaces
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum> 5000000000000003 </ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC55 - CardType too long (7)
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>1234567</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC56 - CustLangPref too long (3)
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+        <ejad:CustLangPref>ENG</ejad:CustLangPref>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC57 - ClientDt wrong format
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+        <ejad:ClientDt>07/12/2026</ejad:ClientDt>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC58 - ClientDt incomplete time
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+        <ejad:ClientDt>2026-12-07T15</ejad:ClientDt>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC59 - RqMode not numeric
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+        <ejad:RqMode>ABC</ejad:RqMode>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC60 - EchoData too long (1025)
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+        <ejad:EchoData>EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE</ejad:EchoData>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC61 - Version too long (11)
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+        <ejad:Version>12345678901</ejad:Version>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC62 - Unknown element in MsgRqHdr
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+        <ejad:Test>1</ejad:Test>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC63 - Unknown element in CardId
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+          <ejad:CardExpDt>2028</ejad:CardExpDt>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC64 - Duplicate CardNum
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC65 - Duplicate MsgRqHdr
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC66 - Two request elements in Body
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+# Note     : Verify
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC67 - Wrong namespace URI
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.co">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC68 - No namespace on elements
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <CardDtlsInqRq>
+      <MsgRqHdr>
+        <RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</RqUID>
+        <SCId>TST</SCId>
+        <FuncId>16000000</FuncId>
+      </MsgRqHdr>
+      <Body>
+        <CardId>
+          <CardNum>5000000000000003</CardNum>
+          <CardType>2</CardType>
+        </CardId>
+      </Body>
+    </CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC69 - Children in another namespace
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq xmlns:x="http://other.com">
+      <ejad:MsgRqHdr>
+        <x:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</x:RqUID>
+        <x:SCId>TST</x:SCId>
+        <x:FuncId>16000000</x:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC70 - Response root instead of request
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRs>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRs>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC71 - Root of another service (send to /CardDtlsInq)
+# Expected : FAULT - SOAP Fault E999999 + REQ & EXCPTN dump + 1 audit row
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CustAcctDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CustAcctDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC72 - Malformed XML (</soap: Envelope>)
+# Expected : FAULT from SOAP Input (parse error) - not E999999, never reaches RequestValidation
+# Note     : Same typo as your original request
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap: Envelope>
+
+####################################################################################################
+# TC73 - Missing wsse:Security header
+# Expected : Auth fault from SOAP Input - validation not reached
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header/>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC74 - Wrong password
+# Expected : Auth fault from SOAP Input - validation not reached
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">WRONG_PASSWORD</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC75 - SOAP 1.1 envelope to SOAP 1.2 endpoint
+# Expected : Version-mismatch fault from SOAP Input
+####################################################################################################
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC76 - Invalid body + wrong password
+# Expected : Auth fault only - no E999999, no REQ/EXCPTN dump
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">WRONG_PASSWORD</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>72079c19-3702-4117-b12d-abf6ce2e4e74</ejad:RqUID>
+        <ejad:FuncId>16000000</ejad:FuncId>
+        <ejad:SCId>TST</ejad:SCId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC77 - Logging check: invalid request with full header
+# Expected : Reply first; REQ + EXCPTN dump with same MsgId; exactly 1 audit row with real RqUID, SCId, FuncId and E999999
+# Note     : Search the dump/audit tables by RqUID log-check-full-hdr-0001
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>log-check-full-hdr-0001</ejad:RqUID>
+        <ejad:FuncId>16000000</ejad:FuncId>
+        <ejad:SCId>TST</ejad:SCId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC78 - Logging check: invalid request without header
+# Expected : 1 audit row with RqUID, SCId, FuncId = N/A and E999999
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC79 - Logging check: valid request
+# Expected : No REQ/EXCPTN dump from RequestValidation; framework logs and audits as usual
+# Note     : Search by RqUID log-check-valid-0001
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>log-check-valid-0001</ejad:RqUID>
+        <ejad:SCId>TST</ejad:SCId>
+        <ejad:FuncId>16000000</ejad:FuncId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC80 - Load: 50 invalid requests in parallel
+# Expected : Every request gets its Fault, no timeouts; 50 audit rows (one each)
+# Note     : Send 50 times in parallel (e.g. Postman Runner / JMeter); RqUID must be 12-36 chars
+####################################################################################################
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:ejad="http://www.ejada.com">
+  <soap:Header>
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+      <wsse:UsernameToken wsu:Id="UsernameToken-1">
+        <wsse:Username>{{username}}</wsse:Username>
+        <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">{{password}}</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <ejad:CardDtlsInqRq>
+      <ejad:MsgRqHdr>
+        <ejad:RqUID>load-{{$randomInt}}-test</ejad:RqUID>
+        <ejad:FuncId>16000000</ejad:FuncId>
+        <ejad:SCId>TST</ejad:SCId>
+      </ejad:MsgRqHdr>
+      <ejad:Body>
+        <ejad:CardId>
+          <ejad:CardNum>5000000000000003</ejad:CardNum>
+          <ejad:CardType>2</ejad:CardType>
+        </ejad:CardId>
+      </ejad:Body>
+    </ejad:CardDtlsInqRq>
+  </soap:Body>
+</soap:Envelope>
+
+####################################################################################################
+# TC81 - Load: mixed valid / invalid burst
+# Expected : Valid requests unaffected; each invalid one gets E999999
+# Note     : Reuse TC01 and TC40
+####################################################################################################
+Alternate TC01 (valid) and TC40 (invalid) in one run - no new request body
